@@ -25,7 +25,7 @@ class HybridBundle:
 
 
 class HybridCryptoEngine:
-    """Supports Classical (ECDSA + RFC 6979), ML-DSA (FIPS 204), and Hybrid modes."""
+    """Supports Classical (ECDSA + RFC 6979), ML-DSA (FIPS 204 / CRYSTALS-Dilithium), and Hybrid modes."""
 
     def __init__(self, ml_dsa_variant: str = "ML-DSA-44"):
         if ml_dsa_variant not in ML_DSA_VARIANTS:

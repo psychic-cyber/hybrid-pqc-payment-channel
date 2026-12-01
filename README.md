@@ -2,7 +2,7 @@
 
 **Hybrid Post-Quantum Digital Signatures and Cryptographic Security Analysis for Layer-2 Blockchain Payment Channels.**
 
-Hybrid PQC Payment Channel is a research prototype developed for **Cryptography and Blockchain Applications (KFUPM)**. It investigates combining classical **ECDSA (`secp256k1`)** and post-quantum **ML-DSA (`ML-DSA-44` / `ML-DSA-65` / `ML-DSA-87`)** signatures in two-party Layer-2 payment channels, demonstrating real ECDSA nonce-reuse key recovery and its mitigations (**RFC 6979** and hybrid signing), and benchmarking off-chain cryptographic latency/signature sizes alongside on-chain Ethereum settlement gas on **Ganache**.
+Hybrid PQC Payment Channel is a research prototype developed for **Cryptography and Blockchain Applications (KFUPM)**. It investigates combining classical **ECDSA (`secp256k1`)** and post-quantum **ML-DSA [NIST FIPS 204 / CRYSTALS-Dilithium (`ML-DSA-44` / `ML-DSA-65` / `ML-DSA-87`)]** signatures in two-party Layer-2 payment channels, demonstrating real ECDSA nonce-reuse key recovery and its mitigations (**RFC 6979** and hybrid signing), and benchmarking off-chain cryptographic latency/signature sizes alongside on-chain Ethereum settlement gas on **Ganache**.
 
 ## 🎯 Problem Statement
 
