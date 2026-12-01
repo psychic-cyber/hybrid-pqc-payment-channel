@@ -1,0 +1,20 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+*.egg-info/
+dist/
+build/
+
+# Node / Solidity / Ganache
+node_modules/
+cache/
+artifacts/
+coverage/
+
+# Environment & OS
+.env
+.DS_Store
