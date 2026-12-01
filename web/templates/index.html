@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SEC 540 — Hybrid PQC Payment Channel</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}" />
+</head>
+
+<body>
+    <div id="tipEl" class="tip"></div>
+
+    <div class="app-shell">
+        <header class="top-header">
+            <div>
+                <div class="eyebrow">sec 540 · hybrid post-quantum payment channel · team d</div>
+                <h1>Hybrid ECDSA + ML-DSA Payment Channel</h1>
+                <p class="sub">Off-chain hybrid channel state signatures, ECDSA nonce-reuse cryptanalysis, and EVM
+                    settlement gas telemetry</p>
+            </div>
+            <div id="rpcPill" class="rpc-badge">
+                <span class="dot down"></span>
+                <span>checking rpc...</span>
+            </div>
+        </header>
+
+        <div class="grid-2">
+            <section class="card">
+                <div class="card-head">
+                    <h2>Off-Chain State Update</h2>
+                    <span class="badge">CHANNEL &amp; SIGN</span>
+                </div>
+
+                <div class="telemetry-strip">
+                    <div class="mini-stat">
+                        <div class="m-key">channel</div>
+                        <div class="m-val hi" id="mChannel">—</div>
+                    </div>
+                    <div class="mini-stat">
+                        <div class="m-key">state</div>
+                        <div class="m-val" id="mSeqMode">—</div>
+                    </div>
+                    <div class="mini-stat">
+                        <div class="m-key">party a</div>
+                        <div class="m-val" id="mBalA">—</div>
+                    </div>
+                    <div class="mini-stat">
+                        <div class="m-key">party b</div>
+                        <div class="m-val" id="mBalB">—</div>
+                    </div>
+                </div>
+
+                <div class="hash-bar" id="hashBar"><span>state_hash:</span>—</div>
+
+                <div class="row-inputs">
+                    <div>
+                        <label for="sender">sender</label>
+                        <select id="sender">
+                            <option value="A">Party A &rarr; Party B</option>
+                            <option value="B">Party B &rarr; Party A</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="amount">amount</label>
+                        <input id="amount" type="number" value="15" min="1" />
+                    </div>
+                </div>
+
+                <label for="mode">signature_mode</label>
+                <select id="mode">
+                    <option value="hybrid">hybrid (ECDSA + ML-DSA-44)</option>
+                    <option value="ml_dsa">ml_dsa (ML-DSA-44)</option>
+                    <option value="classical">classical (ECDSA RFC 6979)</option>
+                </select>
+
+                <div class="actions">
+                    <button onclick="sendPayment()">Sign &amp; Update</button>
+                    <button class="ghost" onclick="resetChannel()">Reset</button>
+                </div>
+
+                <div id="txNote" class="status-box">No state update applied.</div>
+            </section>
+
+            <section class="card">
+                <div class="card-head">
+                    <h2>Nonce-Reuse Attack &amp; Defense</h2>
+                    <span class="badge">CRYPTANALYSIS</span>
+                </div>
+
+                <div>
+                    <button onclick="runAttackDemo()">Run Demo</button>
+                </div>
+                <pre id="demoOutput"
+                    class="terminal">Click "Run Demo" to run ECDSA nonce-reuse key recovery and RFC 6979 / Hybrid checks.</pre>
+            </section>
+        </div>
+
+        <div class="grid-2">
+            <section class="card">
+                <div class="card-head">
+                    <h2>Sign vs. Verify Latency</h2>
+                    <span class="badge">BENCHMARKS</span>
+                </div>
+                <div id="latencyChartHost" class="chart-frame"></div>
+            </section>
+
+            <section class="card">
+                <div class="card-head">
+                    <h2>On-Chain Settlement Gas</h2>
+                    <span class="badge">EVM GAS</span>
+                </div>
+                <div id="contractLine" class="sub-meta">contract: —</div>
+                <div id="gasChartHost" class="chart-frame"></div>
+            </section>
+        </div>
+
+        <div class="grid-3">
+            <section class="card">
+                <div class="card-head">
+                    <h2>Cryptographic Benchmarks</h2>
+                    <span class="badge">RESULTS.JSON</span>
+                </div>
+                <div id="cryptoTableHost">Loading...</div>
+            </section>
+
+            <section class="card">
+                <div class="card-head">
+                    <h2>Ganache Gas Telemetry</h2>
+                    <span class="badge">GAS_RESULTS.JSON</span>
+                </div>
+                <div id="gasTableHost">Loading...</div>
+            </section>
+
+            <section class="card">
+                <div class="card-head">
+                    <h2>Signed State Ledger</h2>
+                    <span class="badge">HISTORY</span>
+                </div>
+                <div id="ledgerHost"></div>
+            </section>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+</body>
+
+</html>

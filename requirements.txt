@@ -3,3 +3,4 @@ dilithium-py>=1.0.0
 web3>=7.0.0
 py-solc-x>=2.0.0
 matplotlib>=3.9.0
+flask>=3.1.3
