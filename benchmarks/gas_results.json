@@ -1,0 +1,10 @@
+{
+  "chain_id": 1337,
+  "contract_address": "0xe78A0F7E598Cc8b0Bb87894B0F60dD2a88d6a8Ab",
+  "gas_used": {
+    "deploy": 1434193,
+    "open_channel": 116778,
+    "settle_channel_ecdsa": 90220
+  },
+  "notes": "On-chain settlement uses classical ECDSA ecrecover while ML-DSA hybrid verification runs off-chain."
+}
