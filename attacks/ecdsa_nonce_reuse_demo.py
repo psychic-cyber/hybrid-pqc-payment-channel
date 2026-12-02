@@ -4,6 +4,16 @@ from src.crypto.ecdsa_engine import ECDSAEngine
 from src.crypto.hybrid_engine import HybridCryptoEngine
 
 
+def mask_key_hex(val: int | None) -> str:
+    """Masks private key hex output while preserving prefix/suffix for verification."""
+    if val is None:
+        return "None"
+    body = hex(val)[2:]
+    if len(body) <= 10:
+        return "0x[REDACTED]"
+    return f"0x{body[:6]}...{body[-6:]}"
+
+
 def vulnerable_sign_with_fixed_nonce(engine: ECDSAEngine, message: bytes, fixed_k: int) -> bytes:
     """Intentionally vulnerable signing helper that reuses a fixed nonce k."""
     order = engine.ORDER
@@ -57,8 +67,8 @@ def run_demo() -> None:
     recovered_d = recover_private_key_from_nonce_reuse(msg1, vuln_sig1, msg2, vuln_sig2, victim.ORDER)
 
     print("=== 1. Vulnerable Nonce-Reuse Attack ===")
-    print(f"Actual private key (hex)   : {hex(actual_d)}")
-    print(f"Recovered private key (hex): {hex(recovered_d) if recovered_d else 'None'}")
+    print(f"Actual private key (hex)   : {mask_key_hex(actual_d)}")
+    print(f"Recovered private key (hex): {mask_key_hex(recovered_d)}")
     print(f"Private key compromised    : {recovered_d == actual_d}")
 
     # 2. RFC 6979 deterministic nonce defense
