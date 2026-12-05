@@ -7,19 +7,19 @@
     "ecdsa_pub_bytes": 33,
     "pqc_pk_bytes": 0,
     "keygen_ms": {
-      "mean_ms": 5.1908,
-      "median_ms": 5.1408,
-      "p95_ms": 5.6323
+      "mean_ms": 4.8797,
+      "median_ms": 4.8261,
+      "p95_ms": 4.9726
     },
     "sign_ms": {
-      "mean_ms": 11.4993,
-      "median_ms": 11.2944,
-      "p95_ms": 13.0236
+      "mean_ms": 10.5857,
+      "median_ms": 10.4771,
+      "p95_ms": 10.8872
     },
     "verify_ms": {
-      "mean_ms": 0.3378,
-      "median_ms": 0.3093,
-      "p95_ms": 0.3488
+      "mean_ms": 0.3213,
+      "median_ms": 0.2939,
+      "p95_ms": 0.3397
     }
   },
   {
@@ -30,42 +30,42 @@
     "ecdsa_pub_bytes": 33,
     "pqc_pk_bytes": 1312,
     "keygen_ms": {
-      "mean_ms": 5.1209,
-      "median_ms": 5.0534,
-      "p95_ms": 5.6013
+      "mean_ms": 4.9672,
+      "median_ms": 4.9096,
+      "p95_ms": 5.1628
     },
     "sign_ms": {
-      "mean_ms": 27.4443,
-      "median_ms": 20.5582,
-      "p95_ms": 65.303
+      "mean_ms": 27.1088,
+      "median_ms": 22.77,
+      "p95_ms": 61.5362
     },
     "verify_ms": {
-      "mean_ms": 5.9145,
-      "median_ms": 5.7926,
-      "p95_ms": 6.6682
+      "mean_ms": 5.6655,
+      "median_ms": 5.4408,
+      "p95_ms": 6.6665
     }
   },
   {
     "label": "ML-DSA-44 (hybrid)",
     "variant": "ML-DSA-44",
     "mode": "hybrid",
-    "signature_bytes": 2491,
+    "signature_bytes": 2490,
     "ecdsa_pub_bytes": 33,
     "pqc_pk_bytes": 1312,
     "keygen_ms": {
-      "mean_ms": 5.1317,
-      "median_ms": 5.0658,
-      "p95_ms": 5.5524
+      "mean_ms": 5.2727,
+      "median_ms": 5.1585,
+      "p95_ms": 6.1445
     },
     "sign_ms": {
-      "mean_ms": 40.6684,
-      "median_ms": 36.1255,
-      "p95_ms": 69.8457
+      "mean_ms": 39.1848,
+      "median_ms": 34.3838,
+      "p95_ms": 66.0111
     },
     "verify_ms": {
-      "mean_ms": 6.1036,
-      "median_ms": 6.0396,
-      "p95_ms": 6.7192
+      "mean_ms": 5.9024,
+      "median_ms": 5.8659,
+      "p95_ms": 6.2757
     }
   },
   {
@@ -76,19 +76,19 @@
     "ecdsa_pub_bytes": 33,
     "pqc_pk_bytes": 1952,
     "keygen_ms": {
-      "mean_ms": 8.1276,
-      "median_ms": 8.0929,
-      "p95_ms": 8.7274
+      "mean_ms": 7.8907,
+      "median_ms": 7.9044,
+      "p95_ms": 8.067
     },
     "sign_ms": {
-      "mean_ms": 50.1421,
-      "median_ms": 37.9442,
-      "p95_ms": 129.9936
+      "mean_ms": 44.2129,
+      "median_ms": 33.3558,
+      "p95_ms": 110.8932
     },
     "verify_ms": {
-      "mean_ms": 9.2697,
-      "median_ms": 9.0259,
-      "p95_ms": 10.4365
+      "mean_ms": 8.8264,
+      "median_ms": 8.5365,
+      "p95_ms": 9.5446
     }
   },
   {
@@ -99,19 +99,19 @@
     "ecdsa_pub_bytes": 33,
     "pqc_pk_bytes": 2592,
     "keygen_ms": {
-      "mean_ms": 12.9646,
-      "median_ms": 12.7352,
-      "p95_ms": 13.8209
+      "mean_ms": 12.1596,
+      "median_ms": 12.1068,
+      "p95_ms": 12.7188
     },
     "sign_ms": {
-      "mean_ms": 62.4835,
-      "median_ms": 50.0068,
-      "p95_ms": 137.0646
+      "mean_ms": 53.7556,
+      "median_ms": 35.8484,
+      "p95_ms": 127.87
     },
     "verify_ms": {
-      "mean_ms": 14.0319,
-      "median_ms": 13.966,
-      "p95_ms": 14.7798
+      "mean_ms": 13.0396,
+      "median_ms": 12.9826,
+      "p95_ms": 13.3102
     }
   }
 ]
