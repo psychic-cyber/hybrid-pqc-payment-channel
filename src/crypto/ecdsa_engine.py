@@ -21,7 +21,7 @@ def _rfc6979_k(priv_int: int, order: int, msg_hash: bytes) -> int:
         return int2octets(b_int)
 
     x_octets = int2octets(priv_int)
-    h1_octets = bits2octets(hashlib.sha256(msg_hash).digest())
+    h1_octets = bits2octets(msg_hash)
 
     v = b"\x01" * holen
     k = b"\x00" * holen
@@ -77,8 +77,15 @@ class ECDSAEngine:
 
     def sign(self, message: bytes) -> bytes:
         """Sign message deterministically using RFC 6979."""
-        z = int.from_bytes(hashlib.sha256(message).digest(), "big") % self.ORDER
-        k = _rfc6979_k(self.private_int, self.ORDER, message)
+
+        digest = hashlib.sha256(message).digest()
+        z = int.from_bytes(digest, "big") % self.ORDER
+
+        k = _rfc6979_k(
+            self.private_int,
+            self.ORDER,
+            digest,
+        )
 
         rx, _ = self._scalar_mult(k, self.G)
         r = rx % self.ORDER

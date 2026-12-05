@@ -173,7 +173,12 @@ def api_channel_update():
         if hasattr(channel, "mode"):
             channel.mode = mode
         signed_update = channel.create_and_sign_update(new_a, new_b)
-        channel.apply_update(signed_update)
+
+        if not channel.apply_update(signed_update):
+            return jsonify({
+                "ok": False,
+                "error": "Channel state update rejected: validation failed."
+            }), 400
 
         st = signed_update.state
         h = st.state_hash() if hasattr(st, "state_hash") and callable(st.state_hash) else ""
